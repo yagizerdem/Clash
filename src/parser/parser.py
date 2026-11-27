@@ -3,3 +3,4 @@ from tree_sitter import Language, Parser
 
 BASH_LANGUAGE = Language(tsbash.language())
 parser = Parser(BASH_LANGUAGE)
+
