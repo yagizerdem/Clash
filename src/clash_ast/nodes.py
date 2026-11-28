@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field, fields
-from typing import TYPE_CHECKING, ClassVar, Literal
+from typing import TYPE_CHECKING, ClassVar
 
 if TYPE_CHECKING:
     from .visitor import Visitor
@@ -30,6 +30,8 @@ _INDENT = "  "
 class Node:
     node_type: ClassVar[str]
     span: Span | None = None
+    # anonymous tree-sitter tokens that have no dedicated field, in source order
+    tokens: list[Token] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         """Dispatch to ``visitor.visit_<node_type>(self)``."""
@@ -177,45 +179,7 @@ class BinaryExpression(Node):
         | VariableName
         | None
     ) = None
-    operator: (
-        Literal[
-            "!=",
-            "%",
-            "%=",
-            "&",
-            "&&",
-            "&=",
-            "*",
-            "**",
-            "**=",
-            "*=",
-            "+",
-            "+=",
-            "-",
-            "-=",
-            "-a",
-            "-o",
-            "/",
-            "/=",
-            "<",
-            "<<",
-            "<<=",
-            "<=",
-            "=",
-            "==",
-            "=~",
-            ">",
-            ">=",
-            ">>",
-            ">>=",
-            "^",
-            "^=",
-            "|",
-            "|=",
-            "||",
-        ]
-        | TestOperator
-    )
+    operator: Token | TestOperator
     right: list[
         CommandSubstitution
         | Expansion
@@ -251,7 +215,7 @@ class CStyleForStatement(Node):
     node_type: ClassVar[str] = "c_style_for_statement"
     body: CompoundStatement | DoGroup
     condition: list[
-        Literal[","]
+        Token
         | BinaryExpression
         | CommandSubstitution
         | Expansion
@@ -265,7 +229,7 @@ class CStyleForStatement(Node):
         | Word
     ] = field(default_factory=list)
     initializer: list[
-        Literal[","]
+        Token
         | BinaryExpression
         | CommandSubstitution
         | Expansion
@@ -279,7 +243,7 @@ class CStyleForStatement(Node):
         | Word
     ] = field(default_factory=list)
     update: list[
-        Literal[","]
+        Token
         | BinaryExpression
         | CommandSubstitution
         | Expansion
@@ -300,12 +264,12 @@ class CStyleForStatement(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class CaseItem(Node):
     node_type: ClassVar[str] = "case_item"
-    fallthrough: Literal[";&", ";;&"] | None = None
-    termination: Literal[";;"] | None = None
+    fallthrough: Token | None = None
+    termination: Token | None = None
     value: list[Concatenation | ExtglobPattern | PrimaryExpression] = field(
         default_factory=list
     )
-    children: list[Statement] = field(default_factory=list)
+    children: list[Token | Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_case_item(self)
@@ -324,9 +288,9 @@ class CaseStatement(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class Command(Node):
     node_type: ClassVar[str] = "command"
-    argument: list[
-        Literal["$", "==", "=~"] | Concatenation | PrimaryExpression | Regex
-    ] = field(default_factory=list)
+    argument: list[Token | Concatenation | PrimaryExpression | Regex] = field(
+        default_factory=list
+    )
     name: CommandName
     redirect: list[FileRedirect | HerestringRedirect] = field(default_factory=list)
     children: list[Subshell | VariableAssignment] = field(default_factory=list)
@@ -348,7 +312,7 @@ class CommandName(Node):
 class CommandSubstitution(Node):
     node_type: ClassVar[str] = "command_substitution"
     redirect: FileRedirect | None = None
-    children: list[Statement] = field(default_factory=list)
+    children: list[Token | Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_command_substitution(self)
@@ -366,6 +330,7 @@ class Comment(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class CompoundStatement(Node):
     node_type: ClassVar[str] = "compound_statement"
+    opening: Token
     children: list[
         BinaryExpression
         | CommandSubstitution
@@ -378,6 +343,7 @@ class CompoundStatement(Node):
         | Statement
         | String
         | Subscript
+        | Token
         | TernaryExpression
         | UnaryExpression
         | VariableName
@@ -401,6 +367,7 @@ class Concatenation(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class DeclarationCommand(Node):
     node_type: ClassVar[str] = "declaration_command"
+    keyword: Token
     children: list[
         Concatenation | PrimaryExpression | VariableAssignment | VariableName
     ] = field(default_factory=list)
@@ -412,7 +379,7 @@ class DeclarationCommand(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class DoGroup(Node):
     node_type: ClassVar[str] = "do_group"
-    children: list[Statement] = field(default_factory=list)
+    children: list[Token | Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_do_group(self)
@@ -421,7 +388,7 @@ class DoGroup(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class ElifClause(Node):
     node_type: ClassVar[str] = "elif_clause"
-    children: list[Statement] = field(default_factory=list)
+    children: list[Token | Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_elif_clause(self)
@@ -430,7 +397,7 @@ class ElifClause(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class ElseClause(Node):
     node_type: ClassVar[str] = "else_clause"
-    children: list[Statement] = field(default_factory=list)
+    children: list[Token | Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_else_clause(self)
@@ -439,44 +406,7 @@ class ElseClause(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class Expansion(Node):
     node_type: ClassVar[str] = "expansion"
-    operator: list[
-        Literal[
-            "!",
-            "#",
-            "##",
-            "%",
-            "%%",
-            "*",
-            "+",
-            ",",
-            ",,",
-            "-",
-            "/",
-            "/#",
-            "/%",
-            "//",
-            ":",
-            ":+",
-            ":-",
-            ":=",
-            ":?",
-            "=",
-            "?",
-            "@",
-            "A",
-            "E",
-            "K",
-            "L",
-            "P",
-            "Q",
-            "U",
-            "^",
-            "^^",
-            "a",
-            "k",
-            "u",
-        ]
-    ] = field(default_factory=list)
+    operator: list[Token] = field(default_factory=list)
     children: list[
         Array
         | BinaryExpression
@@ -514,6 +444,7 @@ class FileDescriptor(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class FileRedirect(Node):
     node_type: ClassVar[str] = "file_redirect"
+    operator: Token
     descriptor: FileDescriptor | None = None
     destination: list[Concatenation | PrimaryExpression] = field(default_factory=list)
 
@@ -524,6 +455,7 @@ class FileRedirect(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class ForStatement(Node):
     node_type: ClassVar[str] = "for_statement"
+    keyword: Token
     body: DoGroup
     value: list[Concatenation | PrimaryExpression] = field(default_factory=list)
     variable: VariableName
@@ -577,7 +509,8 @@ class HeredocRedirect(Node):
     node_type: ClassVar[str] = "heredoc_redirect"
     argument: list[Concatenation | PrimaryExpression] = field(default_factory=list)
     descriptor: FileDescriptor | None = None
-    operator: Literal["&&", "||"] | None = None
+    operator: Token | None = None
+    redirect_operator: Token
     redirect: list[FileRedirect | HerestringRedirect] = field(default_factory=list)
     right: Statement | None = None
     children: list[HeredocBody | HeredocEnd | HeredocStart | Pipeline] = field(
@@ -600,6 +533,7 @@ class HeredocStart(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class HerestringRedirect(Node):
     node_type: ClassVar[str] = "herestring_redirect"
+    operator: Token
     descriptor: FileDescriptor | None = None
     children: Concatenation | PrimaryExpression
 
@@ -610,16 +544,19 @@ class HerestringRedirect(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class IfStatement(Node):
     node_type: ClassVar[str] = "if_statement"
-    condition: list[Literal["&", ";", ";;"] | Statement] = field(default_factory=list)
-    children: list[ElifClause | ElseClause | Statement] = field(default_factory=list)
+    condition: list[Token | Statement] = field(default_factory=list)
+    children: list[ElifClause | ElseClause | Token | Statement] = field(
+        default_factory=list
+    )
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_if_statement(self)
- 
+
 
 @dataclass(slots=True, kw_only=True, repr=False)
 class List(Node):
     node_type: ClassVar[str] = "list"
+    operator: Token
     children: list[Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
@@ -638,6 +575,8 @@ class NegatedCommand(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class Number(Node):
     node_type: ClassVar[str] = "number"
+    # whole literal; for "10#${x}" it includes the expansion held in ``children``
+    text: str
     children: CommandSubstitution | Expansion | None = None
 
     def visit[R](self, visitor: Visitor[R]) -> R:
@@ -667,6 +606,7 @@ class ParenthesizedExpression(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class Pipeline(Node):
     node_type: ClassVar[str] = "pipeline"
+    operators: list[Token] = field(default_factory=list)
     children: list[Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
@@ -676,7 +616,7 @@ class Pipeline(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class PostfixExpression(Node):
     node_type: ClassVar[str] = "postfix_expression"
-    operator: Literal["++", "--"]
+    operator: Token
     children: (
         CommandSubstitution
         | Expansion
@@ -696,7 +636,8 @@ class PostfixExpression(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class ProcessSubstitution(Node):
     node_type: ClassVar[str] = "process_substitution"
-    children: list[Statement] = field(default_factory=list)
+    operator: Token
+    children: list[Token | Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_process_substitution(self)
@@ -705,7 +646,7 @@ class ProcessSubstitution(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class Program(Node):
     node_type: ClassVar[str] = "program"
-    children: list[Statement] = field(default_factory=list)
+    children: list[Token | Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_program(self)
@@ -804,7 +745,7 @@ class Subscript(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class Subshell(Node):
     node_type: ClassVar[str] = "subshell"
-    children: list[Statement] = field(default_factory=list)
+    children: list[Token | Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_subshell(self)
@@ -854,6 +795,7 @@ class TernaryExpression(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class TestCommand(Node):
     node_type: ClassVar[str] = "test_command"
+    opening: Token
     children: Expression | RedirectedStatement | None = None
 
     def visit[R](self, visitor: Visitor[R]) -> R:
@@ -870,6 +812,17 @@ class TestOperator(Node):
 
 
 @dataclass(slots=True, kw_only=True, repr=False)
+class Token(Node):
+    """An anonymous tree-sitter node: an operator, keyword or punctuation."""
+
+    node_type: ClassVar[str] = "token"
+    text: str
+
+    def visit[R](self, visitor: Visitor[R]) -> R:
+        return visitor.visit_token(self)
+
+
+@dataclass(slots=True, kw_only=True, repr=False)
 class TranslatedString(Node):
     node_type: ClassVar[str] = "translated_string"
     children: String
@@ -881,7 +834,7 @@ class TranslatedString(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class UnaryExpression(Node):
     node_type: ClassVar[str] = "unary_expression"
-    operator: Literal["!", "+", "++", "-", "--", "~"] | TestOperator
+    operator: Token | TestOperator
     children: (
         CommandSubstitution
         | Expansion
@@ -901,6 +854,7 @@ class UnaryExpression(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class UnsetCommand(Node):
     node_type: ClassVar[str] = "unset_command"
+    keyword: Token
     children: list[Concatenation | PrimaryExpression | VariableName] = field(
         default_factory=list
     )
@@ -912,6 +866,7 @@ class UnsetCommand(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class VariableAssignment(Node):
     node_type: ClassVar[str] = "variable_assignment"
+    operator: Token
     name: Subscript | VariableName
     value: (
         Array
@@ -949,8 +904,9 @@ class VariableName(Node):
 @dataclass(slots=True, kw_only=True, repr=False)
 class WhileStatement(Node):
     node_type: ClassVar[str] = "while_statement"
+    keyword: Token
     body: DoGroup
-    condition: list[Literal["&", ";", ";;"] | Statement] = field(default_factory=list)
+    condition: list[Token | Statement] = field(default_factory=list)
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_while_statement(self)
@@ -1017,6 +973,7 @@ NODE_CLASSES: dict[str, type[Node]] = {
     "ternary_expression": TernaryExpression,
     "test_command": TestCommand,
     "test_operator": TestOperator,
+    "token": Token,
     "translated_string": TranslatedString,
     "unary_expression": UnaryExpression,
     "unset_command": UnsetCommand,

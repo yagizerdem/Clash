@@ -64,6 +64,7 @@ if TYPE_CHECKING:
         TernaryExpression,
         TestCommand,
         TestOperator,
+        Token,
         TranslatedString,
         UnaryExpression,
         UnsetCommand,
@@ -232,6 +233,9 @@ class Visitor[R](ABC):
 
     @abstractmethod
     def visit_test_operator(self, node: TestOperator) -> R: ...
+
+    @abstractmethod
+    def visit_token(self, node: Token) -> R: ...
 
     @abstractmethod
     def visit_translated_string(self, node: TranslatedString) -> R: ...
@@ -417,6 +421,9 @@ class ConcreteVisitor[R](Visitor[R | None]):
         return None
 
     def visit_test_operator(self, node: TestOperator) -> R | None:
+        return None
+
+    def visit_token(self, node: Token) -> R | None:
         return None
 
     def visit_translated_string(self, node: TranslatedString) -> R | None:
