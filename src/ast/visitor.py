@@ -256,3 +256,189 @@ class Visitor[R](ABC):
 
     @abstractmethod
     def visit_word(self, node: Word) -> R: ...
+
+
+class ConcreteVisitor[R](Visitor[R | None]):
+    """Visitor with every ``visit_*`` implemented as a no-op returning ``None``.
+
+    Extend this instead of ``Visitor`` and override only the methods you need.
+    Note: the no-ops do NOT descend into children; an override must visit
+    child nodes itself if it wants them handled.
+    """
+
+    def visit_ansi_c_string(self, node: AnsiCString) -> R | None:
+        return None
+
+    def visit_arithmetic_expansion(self, node: ArithmeticExpansion) -> R | None:
+        return None
+
+    def visit_array(self, node: Array) -> R | None:
+        return None
+
+    def visit_binary_expression(self, node: BinaryExpression) -> R | None:
+        return None
+
+    def visit_brace_expression(self, node: BraceExpression) -> R | None:
+        return None
+
+    def visit_c_style_for_statement(self, node: CStyleForStatement) -> R | None:
+        return None
+
+    def visit_case_item(self, node: CaseItem) -> R | None:
+        return None
+
+    def visit_case_statement(self, node: CaseStatement) -> R | None:
+        return None
+
+    def visit_command(self, node: Command) -> R | None:
+        return None
+
+    def visit_command_name(self, node: CommandName) -> R | None:
+        return None
+
+    def visit_command_substitution(self, node: CommandSubstitution) -> R | None:
+        return None
+
+    def visit_comment(self, node: Comment) -> R | None:
+        return None
+
+    def visit_compound_statement(self, node: CompoundStatement) -> R | None:
+        return None
+
+    def visit_concatenation(self, node: Concatenation) -> R | None:
+        return None
+
+    def visit_declaration_command(self, node: DeclarationCommand) -> R | None:
+        return None
+
+    def visit_do_group(self, node: DoGroup) -> R | None:
+        return None
+
+    def visit_elif_clause(self, node: ElifClause) -> R | None:
+        return None
+
+    def visit_else_clause(self, node: ElseClause) -> R | None:
+        return None
+
+    def visit_expansion(self, node: Expansion) -> R | None:
+        return None
+
+    def visit_extglob_pattern(self, node: ExtglobPattern) -> R | None:
+        return None
+
+    def visit_file_descriptor(self, node: FileDescriptor) -> R | None:
+        return None
+
+    def visit_file_redirect(self, node: FileRedirect) -> R | None:
+        return None
+
+    def visit_for_statement(self, node: ForStatement) -> R | None:
+        return None
+
+    def visit_function_definition(self, node: FunctionDefinition) -> R | None:
+        return None
+
+    def visit_heredoc_body(self, node: HeredocBody) -> R | None:
+        return None
+
+    def visit_heredoc_content(self, node: HeredocContent) -> R | None:
+        return None
+
+    def visit_heredoc_end(self, node: HeredocEnd) -> R | None:
+        return None
+
+    def visit_heredoc_redirect(self, node: HeredocRedirect) -> R | None:
+        return None
+
+    def visit_heredoc_start(self, node: HeredocStart) -> R | None:
+        return None
+
+    def visit_herestring_redirect(self, node: HerestringRedirect) -> R | None:
+        return None
+
+    def visit_if_statement(self, node: IfStatement) -> R | None:
+        return None
+
+    def visit_list(self, node: List) -> R | None:
+        return None
+
+    def visit_negated_command(self, node: NegatedCommand) -> R | None:
+        return None
+
+    def visit_number(self, node: Number) -> R | None:
+        return None
+
+    def visit_parenthesized_expression(self, node: ParenthesizedExpression) -> R | None:
+        return None
+
+    def visit_pipeline(self, node: Pipeline) -> R | None:
+        return None
+
+    def visit_postfix_expression(self, node: PostfixExpression) -> R | None:
+        return None
+
+    def visit_process_substitution(self, node: ProcessSubstitution) -> R | None:
+        return None
+
+    def visit_program(self, node: Program) -> R | None:
+        return None
+
+    def visit_raw_string(self, node: RawString) -> R | None:
+        return None
+
+    def visit_redirected_statement(self, node: RedirectedStatement) -> R | None:
+        return None
+
+    def visit_regex(self, node: Regex) -> R | None:
+        return None
+
+    def visit_simple_expansion(self, node: SimpleExpansion) -> R | None:
+        return None
+
+    def visit_special_variable_name(self, node: SpecialVariableName) -> R | None:
+        return None
+
+    def visit_string(self, node: String) -> R | None:
+        return None
+
+    def visit_string_content(self, node: StringContent) -> R | None:
+        return None
+
+    def visit_subscript(self, node: Subscript) -> R | None:
+        return None
+
+    def visit_subshell(self, node: Subshell) -> R | None:
+        return None
+
+    def visit_ternary_expression(self, node: TernaryExpression) -> R | None:
+        return None
+
+    def visit_test_command(self, node: TestCommand) -> R | None:
+        return None
+
+    def visit_test_operator(self, node: TestOperator) -> R | None:
+        return None
+
+    def visit_translated_string(self, node: TranslatedString) -> R | None:
+        return None
+
+    def visit_unary_expression(self, node: UnaryExpression) -> R | None:
+        return None
+
+    def visit_unset_command(self, node: UnsetCommand) -> R | None:
+        return None
+
+    def visit_variable_assignment(self, node: VariableAssignment) -> R | None:
+        return None
+
+    def visit_variable_assignments(self, node: VariableAssignments) -> R | None:
+        return None
+
+    def visit_variable_name(self, node: VariableName) -> R | None:
+        return None
+
+    def visit_while_statement(self, node: WhileStatement) -> R | None:
+        return None
+
+    def visit_word(self, node: Word) -> R | None:
+        return None

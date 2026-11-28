@@ -1,6 +1,4 @@
-"""Typed AST for clash, one dataclass per tree-sitter-bash node type.
-
-"""
+"""Typed AST for clash, one dataclass per tree-sitter-bash node type."""
 
 from __future__ import annotations
 
