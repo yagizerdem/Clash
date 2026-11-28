@@ -1,0 +1,81 @@
+clash parser: bilinen hatalar (2026-11-28)
+==========================================
+
+1. Metin kaybı
+--------------
+[x] $((10-3)), x=1
+    Number() boş, sayının değeri AST'de yok.
+
+[x] echo "$a $b"
+    Aradaki boşluk AST'de metin olarak yok.
+
+[x] echo "a
+
+    b"
+    String içindeki satır sonları kayboluyor.
+
+[x] cat <<EOF
+    hi $x
+    bye
+    EOF
+    Heredoc içindeki "hi " kısmı kayboluyor.
+
+2. Parse hatası (girdiler geçerli bash)
+---------------------------------------
+[ ] x=
+    "variable_assignment: missing required field 'value'" hatası.
+
+[ ] case $x in *) ;& esac
+    Syntax error veriyor (tree-sitter-bash kaynaklı).
+
+[ ] $((0x1F))
+    Bash: onaltılık sayı.
+    AST:  VariableName(text='0x1F') (tree-sitter-bash kaynaklı).
+
+[ ] echo "x $ y"
+    Bash: $ düz karakter.
+    AST:  $ y bir değişken genişletmesi (tree-sitter-bash kaynaklı).
+
+[ ] heredoc: boşluklu boş satırdan sonra bitiş kelimesi, dosya sonunda
+    satır sonu yok (cat <<E\n${x}\n  \nE)
+    "missing 'heredoc_end'" hatası (tree-sitter-bash kaynaklı).
+
+3. Bash'ten farklı ağaç (tree-sitter-bash kaynaklı)
+---------------------------------------------------
+[ ] a | b > f
+    Bash: redirect b'nin.
+    AST:  redirect tüm pipeline'ın.
+
+[ ] a && b > f
+    Bash: redirect b'nin.
+    AST:  redirect tüm listenin.
+
+[ ] ! a | b
+    Bash: tüm pipeline tersine çevrilir.
+    AST:  yalnızca a tersine çevrilir.
+
+[ ] a > f b
+    Bash: b, a'nın argümanı.
+    AST:  b ikinci redirect hedefi.
+
+[ ] time { ls; }
+    Bash: time, { ls; } grubunun süresini ölçer.
+    AST:  grup bozuluyor: "time" komutu "{" ve "ls" argümanlarını alıyor,
+          "}" ayrı bir komut oluyor. Hata da vermiyor.
+
+4. Öncelik
+----------
+Execution'dan önce:
+  - [x] Number'a metin eklemek
+  - [x] String ve heredoc'ta kaybolan metni byte aralığından almak
+  - x= için value alanını opsiyonel yapmak
+
+Redirect ve pipeline execution'ından önce:
+  - Redirect ve ! ağaç yapısını düzeltmek
+
+Sonraya kalabilir:
+  - case ;& hatası
+  - time { ...; } ayrıştırması
+
+Not: time ls parser hatası değil. time keyword'ü semantik aşamada ele
+alınacak (pipeline'ın ilk komutunun adı "time" mı diye bakılarak).
