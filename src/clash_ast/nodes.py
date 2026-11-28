@@ -615,7 +615,7 @@ class IfStatement(Node):
 
     def visit[R](self, visitor: Visitor[R]) -> R:
         return visitor.visit_if_statement(self)
-
+ 
 
 @dataclass(slots=True, kw_only=True, repr=False)
 class List(Node):
