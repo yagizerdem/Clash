@@ -54,7 +54,7 @@ class AstBuilder(LuashVisitor):
                 node,
                 self.visit(pipeline),
                 LogicalCommandSeparator(operator),
-                span=_span(ctx),
+                span=_span(first, pipeline),
             )
         return node
 
@@ -63,7 +63,7 @@ class AstBuilder(LuashVisitor):
         node = self.visit(first)
         # Left associative: a | b | c is (a | b) | c
         for command in rest:
-            node = Pipeline(node, self.visit(command), span=_span(ctx))
+            node = Pipeline(node, self.visit(command), span=_span(first, command))
         return node
 
     def visitCommand(self, ctx: LuashParser.CommandContext) -> Command:
@@ -110,8 +110,25 @@ class AstBuilder(LuashVisitor):
         return ctx.getText()
 
 
-def _span(ctx: ParserRuleContext) -> SourceSpan:
-    return SourceSpan(ctx.start.line, ctx.start.column)
+def _span(
+    first: ParserRuleContext, last: ParserRuleContext | None = None
+) -> SourceSpan:
+    """Span from the start of ``first`` to the end of ``last`` (or ``first``)."""
+    last = last or first
+    tokens = last.parser.getTokenStream().tokens
+    end = last.stop.tokenIndex
+    # A command includes the whitespace before the next operator; drop it.
+    while tokens[end].type == LuashParser.WS:
+        end -= 1
+    start, stop = first.start, tokens[end]
+    return SourceSpan(
+        start_row=start.line,
+        start_col=start.column,
+        # No token of a command spans lines, so it ends on the row it starts.
+        end_row=stop.line,
+        end_col=stop.column + len(stop.text),
+        text=start.getInputStream().getText(start.start, stop.stop),
+    )
 
 
 def _unsupported_redirection(ctx: ParserRuleContext) -> NoReturn:

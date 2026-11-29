@@ -26,10 +26,13 @@ class LogicalCommandSeparator(Enum):
 
 @dataclass(frozen=True)
 class SourceSpan:
-    """Where a node starts in the source, numbered as ANTLR tokens are."""
+    """The source range of a node and its text. Rows and columns as in ANTLR."""
 
     start_row: int  # 1-based
     start_col: int  # 0-based
+    end_row: int  # 1-based
+    end_col: int  # 0-based, exclusive: one past the last character
+    text: str  # exactly as written, without surrounding whitespace
 
 
 @dataclass
