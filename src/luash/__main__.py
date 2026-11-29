@@ -1,5 +1,6 @@
-from luash.antlr_parser import parse
+from luash.compiler import compile_source
+from luash.debug import format_tree
 
-root = parse("echo hit")
+nodes = compile_source("echo hit && echo bye")
 
-print(root.toStringTree(recog=root.parser))
+print(format_tree(nodes))
