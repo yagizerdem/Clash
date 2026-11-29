@@ -16,12 +16,18 @@ grammar Luash;
 // ---------------------------------------------------------------- parser
 
 script
-    : WS? pipeline? (separator WS? pipeline?)* EOF
+    : WS? commandList? (separator WS? commandList?)* EOF
     ;
 
 separator
     : SEMI
     | NEWLINE
+    ;
+
+// && and || have equal precedence, lower than | and higher than ;
+// They associate to the left: evaluate the pipelines in order.
+commandList
+    : pipeline ((AND | OR) WS? pipeline)*
     ;
 
 pipeline
@@ -88,6 +94,9 @@ HEREDOC       : '<<' ;
 HEREDOC_STRIP : '<<-' ;
 HERESTRING    : '<<<' ;
 
+// AND, OR and PIPE match CommandSeparator in types.py.
+AND     : '&&' ;
+OR      : '||' ;
 SEMI    : ';' ;
 PIPE    : '|' ;
 NEWLINE : '\r'? '\n' ;

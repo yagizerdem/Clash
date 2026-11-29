@@ -10,37 +10,41 @@ else:
 
 def serializedATN():
     return [
-        4,1,27,88,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
-        6,2,7,7,7,1,0,3,0,18,8,0,1,0,3,0,21,8,0,1,0,1,0,3,0,25,8,0,1,0,3,
-        0,28,8,0,5,0,30,8,0,10,0,12,0,33,9,0,1,0,1,0,1,1,1,1,1,2,1,2,1,2,
-        3,2,42,8,2,1,2,5,2,45,8,2,10,2,12,2,48,9,2,1,3,1,3,1,3,1,3,3,3,54,
-        8,3,5,3,56,8,3,10,3,12,3,59,9,3,1,4,1,4,3,4,63,8,4,1,5,1,5,3,5,67,
-        8,5,1,5,1,5,3,5,71,8,5,1,6,4,6,74,8,6,11,6,12,6,75,1,7,1,7,1,7,1,
-        7,1,7,1,7,1,7,1,7,3,7,86,8,7,1,7,0,0,8,0,2,4,6,8,10,12,14,0,3,2,
-        0,14,14,16,16,2,0,1,8,11,13,1,0,9,10,100,0,17,1,0,0,0,2,36,1,0,0,
-        0,4,38,1,0,0,0,6,49,1,0,0,0,8,62,1,0,0,0,10,70,1,0,0,0,12,73,1,0,
-        0,0,14,85,1,0,0,0,16,18,5,17,0,0,17,16,1,0,0,0,17,18,1,0,0,0,18,
-        20,1,0,0,0,19,21,3,4,2,0,20,19,1,0,0,0,20,21,1,0,0,0,21,31,1,0,0,
-        0,22,24,3,2,1,0,23,25,5,17,0,0,24,23,1,0,0,0,24,25,1,0,0,0,25,27,
-        1,0,0,0,26,28,3,4,2,0,27,26,1,0,0,0,27,28,1,0,0,0,28,30,1,0,0,0,
-        29,22,1,0,0,0,30,33,1,0,0,0,31,29,1,0,0,0,31,32,1,0,0,0,32,34,1,
-        0,0,0,33,31,1,0,0,0,34,35,5,0,0,1,35,1,1,0,0,0,36,37,7,0,0,0,37,
-        3,1,0,0,0,38,46,3,6,3,0,39,41,5,15,0,0,40,42,5,17,0,0,41,40,1,0,
-        0,0,41,42,1,0,0,0,42,43,1,0,0,0,43,45,3,6,3,0,44,39,1,0,0,0,45,48,
-        1,0,0,0,46,44,1,0,0,0,46,47,1,0,0,0,47,5,1,0,0,0,48,46,1,0,0,0,49,
-        57,3,8,4,0,50,56,3,10,5,0,51,53,5,17,0,0,52,54,3,8,4,0,53,52,1,0,
-        0,0,53,54,1,0,0,0,54,56,1,0,0,0,55,50,1,0,0,0,55,51,1,0,0,0,56,59,
-        1,0,0,0,57,55,1,0,0,0,57,58,1,0,0,0,58,7,1,0,0,0,59,57,1,0,0,0,60,
-        63,3,12,6,0,61,63,3,10,5,0,62,60,1,0,0,0,62,61,1,0,0,0,63,9,1,0,
-        0,0,64,66,7,1,0,0,65,67,5,17,0,0,66,65,1,0,0,0,66,67,1,0,0,0,67,
-        68,1,0,0,0,68,71,3,12,6,0,69,71,7,2,0,0,70,64,1,0,0,0,70,69,1,0,
-        0,0,71,11,1,0,0,0,72,74,3,14,7,0,73,72,1,0,0,0,74,75,1,0,0,0,75,
-        73,1,0,0,0,75,76,1,0,0,0,76,13,1,0,0,0,77,86,5,25,0,0,78,86,5,24,
-        0,0,79,86,5,23,0,0,80,86,5,18,0,0,81,86,5,19,0,0,82,86,5,20,0,0,
-        83,86,5,21,0,0,84,86,5,22,0,0,85,77,1,0,0,0,85,78,1,0,0,0,85,79,
-        1,0,0,0,85,80,1,0,0,0,85,81,1,0,0,0,85,82,1,0,0,0,85,83,1,0,0,0,
-        85,84,1,0,0,0,86,15,1,0,0,0,15,17,20,24,27,31,41,46,53,55,57,62,
-        66,70,75,85
+        4,1,29,101,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        6,2,7,7,7,2,8,7,8,1,0,3,0,20,8,0,1,0,3,0,23,8,0,1,0,1,0,3,0,27,8,
+        0,1,0,3,0,30,8,0,5,0,32,8,0,10,0,12,0,35,9,0,1,0,1,0,1,1,1,1,1,2,
+        1,2,1,2,3,2,44,8,2,1,2,5,2,47,8,2,10,2,12,2,50,9,2,1,3,1,3,1,3,3,
+        3,55,8,3,1,3,5,3,58,8,3,10,3,12,3,61,9,3,1,4,1,4,1,4,1,4,3,4,67,
+        8,4,5,4,69,8,4,10,4,12,4,72,9,4,1,5,1,5,3,5,76,8,5,1,6,1,6,3,6,80,
+        8,6,1,6,1,6,3,6,84,8,6,1,7,4,7,87,8,7,11,7,12,7,88,1,8,1,8,1,8,1,
+        8,1,8,1,8,1,8,1,8,3,8,99,8,8,1,8,0,0,9,0,2,4,6,8,10,12,14,16,0,4,
+        2,0,16,16,18,18,1,0,14,15,2,0,1,8,11,13,1,0,9,10,114,0,19,1,0,0,
+        0,2,38,1,0,0,0,4,40,1,0,0,0,6,51,1,0,0,0,8,62,1,0,0,0,10,75,1,0,
+        0,0,12,83,1,0,0,0,14,86,1,0,0,0,16,98,1,0,0,0,18,20,5,19,0,0,19,
+        18,1,0,0,0,19,20,1,0,0,0,20,22,1,0,0,0,21,23,3,4,2,0,22,21,1,0,0,
+        0,22,23,1,0,0,0,23,33,1,0,0,0,24,26,3,2,1,0,25,27,5,19,0,0,26,25,
+        1,0,0,0,26,27,1,0,0,0,27,29,1,0,0,0,28,30,3,4,2,0,29,28,1,0,0,0,
+        29,30,1,0,0,0,30,32,1,0,0,0,31,24,1,0,0,0,32,35,1,0,0,0,33,31,1,
+        0,0,0,33,34,1,0,0,0,34,36,1,0,0,0,35,33,1,0,0,0,36,37,5,0,0,1,37,
+        1,1,0,0,0,38,39,7,0,0,0,39,3,1,0,0,0,40,48,3,6,3,0,41,43,7,1,0,0,
+        42,44,5,19,0,0,43,42,1,0,0,0,43,44,1,0,0,0,44,45,1,0,0,0,45,47,3,
+        6,3,0,46,41,1,0,0,0,47,50,1,0,0,0,48,46,1,0,0,0,48,49,1,0,0,0,49,
+        5,1,0,0,0,50,48,1,0,0,0,51,59,3,8,4,0,52,54,5,17,0,0,53,55,5,19,
+        0,0,54,53,1,0,0,0,54,55,1,0,0,0,55,56,1,0,0,0,56,58,3,8,4,0,57,52,
+        1,0,0,0,58,61,1,0,0,0,59,57,1,0,0,0,59,60,1,0,0,0,60,7,1,0,0,0,61,
+        59,1,0,0,0,62,70,3,10,5,0,63,69,3,12,6,0,64,66,5,19,0,0,65,67,3,
+        10,5,0,66,65,1,0,0,0,66,67,1,0,0,0,67,69,1,0,0,0,68,63,1,0,0,0,68,
+        64,1,0,0,0,69,72,1,0,0,0,70,68,1,0,0,0,70,71,1,0,0,0,71,9,1,0,0,
+        0,72,70,1,0,0,0,73,76,3,14,7,0,74,76,3,12,6,0,75,73,1,0,0,0,75,74,
+        1,0,0,0,76,11,1,0,0,0,77,79,7,2,0,0,78,80,5,19,0,0,79,78,1,0,0,0,
+        79,80,1,0,0,0,80,81,1,0,0,0,81,84,3,14,7,0,82,84,7,3,0,0,83,77,1,
+        0,0,0,83,82,1,0,0,0,84,13,1,0,0,0,85,87,3,16,8,0,86,85,1,0,0,0,87,
+        88,1,0,0,0,88,86,1,0,0,0,88,89,1,0,0,0,89,15,1,0,0,0,90,99,5,27,
+        0,0,91,99,5,26,0,0,92,99,5,25,0,0,93,99,5,20,0,0,94,99,5,21,0,0,
+        95,99,5,22,0,0,96,99,5,23,0,0,97,99,5,24,0,0,98,90,1,0,0,0,98,91,
+        1,0,0,0,98,92,1,0,0,0,98,93,1,0,0,0,98,94,1,0,0,0,98,95,1,0,0,0,
+        98,96,1,0,0,0,98,97,1,0,0,0,99,17,1,0,0,0,17,19,22,26,29,33,43,48,
+        54,59,66,68,70,75,79,83,88,98
     ]
 
 class LuashParser ( Parser ):
@@ -55,28 +59,30 @@ class LuashParser ( Parser ):
 
     literalNames = [ "<INVALID>", "'<'", "'>'", "'>>'", "'>|'", "'&>'", 
                      "'&>>'", "'<&'", "'>&'", "'<&-'", "'>&-'", "'<<'", 
-                     "'<<-'", "'<<<'", "';'", "'|'", "<INVALID>", "<INVALID>", 
+                     "'<<-'", "'<<<'", "'&&'", "'||'", "';'", "'|'", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "'$'", "'&'" ]
+                     "<INVALID>", "<INVALID>", "'$'", "'&'" ]
 
     symbolicNames = [ "<INVALID>", "INPUT", "OUTPUT", "APPEND", "CLOBBER", 
                       "OUTPUT_ALL", "APPEND_ALL", "DUP_INPUT", "DUP_OUTPUT", 
                       "CLOSE_INPUT", "CLOSE_OUTPUT", "HEREDOC", "HEREDOC_STRIP", 
-                      "HERESTRING", "SEMI", "PIPE", "NEWLINE", "WS", "ESCAPE", 
-                      "SINGLE_QUOTED", "DOUBLE_QUOTED", "VARIABLE", "COMMAND_SUB", 
-                      "DOLLAR", "AMP", "UNQUOTED", "UNCLOSED_BRACE", "ERROR_CHAR" ]
+                      "HERESTRING", "AND", "OR", "SEMI", "PIPE", "NEWLINE", 
+                      "WS", "ESCAPE", "SINGLE_QUOTED", "DOUBLE_QUOTED", 
+                      "VARIABLE", "COMMAND_SUB", "DOLLAR", "AMP", "UNQUOTED", 
+                      "UNCLOSED_BRACE", "ERROR_CHAR" ]
 
     RULE_script = 0
     RULE_separator = 1
-    RULE_pipeline = 2
-    RULE_command = 3
-    RULE_element = 4
-    RULE_redirection = 5
-    RULE_word = 6
-    RULE_wordPart = 7
+    RULE_commandList = 2
+    RULE_pipeline = 3
+    RULE_command = 4
+    RULE_element = 5
+    RULE_redirection = 6
+    RULE_word = 7
+    RULE_wordPart = 8
 
-    ruleNames =  [ "script", "separator", "pipeline", "command", "element", 
-                   "redirection", "word", "wordPart" ]
+    ruleNames =  [ "script", "separator", "commandList", "pipeline", "command", 
+                   "element", "redirection", "word", "wordPart" ]
 
     EOF = Token.EOF
     INPUT=1
@@ -92,20 +98,22 @@ class LuashParser ( Parser ):
     HEREDOC=11
     HEREDOC_STRIP=12
     HERESTRING=13
-    SEMI=14
-    PIPE=15
-    NEWLINE=16
-    WS=17
-    ESCAPE=18
-    SINGLE_QUOTED=19
-    DOUBLE_QUOTED=20
-    VARIABLE=21
-    COMMAND_SUB=22
-    DOLLAR=23
-    AMP=24
-    UNQUOTED=25
-    UNCLOSED_BRACE=26
-    ERROR_CHAR=27
+    AND=14
+    OR=15
+    SEMI=16
+    PIPE=17
+    NEWLINE=18
+    WS=19
+    ESCAPE=20
+    SINGLE_QUOTED=21
+    DOUBLE_QUOTED=22
+    VARIABLE=23
+    COMMAND_SUB=24
+    DOLLAR=25
+    AMP=26
+    UNQUOTED=27
+    UNCLOSED_BRACE=28
+    ERROR_CHAR=29
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -132,11 +140,11 @@ class LuashParser ( Parser ):
             else:
                 return self.getToken(LuashParser.WS, i)
 
-        def pipeline(self, i:int=None):
+        def commandList(self, i:int=None):
             if i is None:
-                return self.getTypedRuleContexts(LuashParser.PipelineContext)
+                return self.getTypedRuleContexts(LuashParser.CommandListContext)
             else:
-                return self.getTypedRuleContext(LuashParser.PipelineContext,i)
+                return self.getTypedRuleContext(LuashParser.CommandListContext,i)
 
 
         def separator(self, i:int=None):
@@ -173,49 +181,49 @@ class LuashParser ( Parser ):
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 17
+            self.state = 19
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==17:
-                self.state = 16
+            if _la==19:
+                self.state = 18
                 self.match(LuashParser.WS)
 
 
-            self.state = 20
+            self.state = 22
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if (((_la) & ~0x3f) == 0 and ((1 << _la) & 66863102) != 0):
-                self.state = 19
-                self.pipeline()
+            if (((_la) & ~0x3f) == 0 and ((1 << _la) & 267403262) != 0):
+                self.state = 21
+                self.commandList()
 
 
-            self.state = 31
+            self.state = 33
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==14 or _la==16:
-                self.state = 22
-                self.separator()
+            while _la==16 or _la==18:
                 self.state = 24
+                self.separator()
+                self.state = 26
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==17:
-                    self.state = 23
+                if _la==19:
+                    self.state = 25
                     self.match(LuashParser.WS)
 
 
-                self.state = 27
+                self.state = 29
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 66863102) != 0):
-                    self.state = 26
-                    self.pipeline()
+                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 267403262) != 0):
+                    self.state = 28
+                    self.commandList()
 
 
-                self.state = 33
+                self.state = 35
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
 
-            self.state = 34
+            self.state = 36
             self.match(LuashParser.EOF)
         except RecognitionException as re:
             localctx.exception = re
@@ -266,13 +274,108 @@ class LuashParser ( Parser ):
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 36
+            self.state = 38
             _la = self._input.LA(1)
-            if not(_la==14 or _la==16):
+            if not(_la==16 or _la==18):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
                 self.consume()
+        except RecognitionException as re:
+            localctx.exception = re
+            self._errHandler.reportError(self, re)
+            self._errHandler.recover(self, re)
+        finally:
+            self.exitRule()
+        return localctx
+
+
+    class CommandListContext(ParserRuleContext):
+        __slots__ = 'parser'
+
+        def __init__(self, parser, parent:ParserRuleContext=None, invokingState:int=-1):
+            super().__init__(parent, invokingState)
+            self.parser = parser
+
+        def pipeline(self, i:int=None):
+            if i is None:
+                return self.getTypedRuleContexts(LuashParser.PipelineContext)
+            else:
+                return self.getTypedRuleContext(LuashParser.PipelineContext,i)
+
+
+        def AND(self, i:int=None):
+            if i is None:
+                return self.getTokens(LuashParser.AND)
+            else:
+                return self.getToken(LuashParser.AND, i)
+
+        def OR(self, i:int=None):
+            if i is None:
+                return self.getTokens(LuashParser.OR)
+            else:
+                return self.getToken(LuashParser.OR, i)
+
+        def WS(self, i:int=None):
+            if i is None:
+                return self.getTokens(LuashParser.WS)
+            else:
+                return self.getToken(LuashParser.WS, i)
+
+        def getRuleIndex(self):
+            return LuashParser.RULE_commandList
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterCommandList" ):
+                listener.enterCommandList(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitCommandList" ):
+                listener.exitCommandList(self)
+
+        def accept(self, visitor:ParseTreeVisitor):
+            if hasattr( visitor, "visitCommandList" ):
+                return visitor.visitCommandList(self)
+            else:
+                return visitor.visitChildren(self)
+
+
+
+
+    def commandList(self):
+
+        localctx = LuashParser.CommandListContext(self, self._ctx, self.state)
+        self.enterRule(localctx, 4, self.RULE_commandList)
+        self._la = 0 # Token type
+        try:
+            self.enterOuterAlt(localctx, 1)
+            self.state = 40
+            self.pipeline()
+            self.state = 48
+            self._errHandler.sync(self)
+            _la = self._input.LA(1)
+            while _la==14 or _la==15:
+                self.state = 41
+                _la = self._input.LA(1)
+                if not(_la==14 or _la==15):
+                    self._errHandler.recoverInline(self)
+                else:
+                    self._errHandler.reportMatch(self)
+                    self.consume()
+                self.state = 43
+                self._errHandler.sync(self)
+                _la = self._input.LA(1)
+                if _la==19:
+                    self.state = 42
+                    self.match(LuashParser.WS)
+
+
+                self.state = 45
+                self.pipeline()
+                self.state = 50
+                self._errHandler.sync(self)
+                _la = self._input.LA(1)
+
         except RecognitionException as re:
             localctx.exception = re
             self._errHandler.reportError(self, re)
@@ -331,29 +434,29 @@ class LuashParser ( Parser ):
     def pipeline(self):
 
         localctx = LuashParser.PipelineContext(self, self._ctx, self.state)
-        self.enterRule(localctx, 4, self.RULE_pipeline)
+        self.enterRule(localctx, 6, self.RULE_pipeline)
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 38
+            self.state = 51
             self.command()
-            self.state = 46
+            self.state = 59
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==15:
-                self.state = 39
+            while _la==17:
+                self.state = 52
                 self.match(LuashParser.PIPE)
-                self.state = 41
+                self.state = 54
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==17:
-                    self.state = 40
+                if _la==19:
+                    self.state = 53
                     self.match(LuashParser.WS)
 
 
-                self.state = 43
+                self.state = 56
                 self.command()
-                self.state = 48
+                self.state = 61
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
 
@@ -416,31 +519,31 @@ class LuashParser ( Parser ):
     def command(self):
 
         localctx = LuashParser.CommandContext(self, self._ctx, self.state)
-        self.enterRule(localctx, 6, self.RULE_command)
+        self.enterRule(localctx, 8, self.RULE_command)
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 49
+            self.state = 62
             self.element()
-            self.state = 57
+            self.state = 70
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 147454) != 0):
-                self.state = 55
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 540670) != 0):
+                self.state = 68
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
                 if token in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]:
-                    self.state = 50
+                    self.state = 63
                     self.redirection()
                     pass
-                elif token in [17]:
-                    self.state = 51
+                elif token in [19]:
+                    self.state = 64
                     self.match(LuashParser.WS)
-                    self.state = 53
+                    self.state = 66
                     self._errHandler.sync(self)
-                    la_ = self._interp.adaptivePredict(self._input,7,self._ctx)
+                    la_ = self._interp.adaptivePredict(self._input,9,self._ctx)
                     if la_ == 1:
-                        self.state = 52
+                        self.state = 65
                         self.element()
 
 
@@ -448,7 +551,7 @@ class LuashParser ( Parser ):
                 else:
                     raise NoViableAltException(self)
 
-                self.state = 59
+                self.state = 72
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
 
@@ -499,19 +602,19 @@ class LuashParser ( Parser ):
     def element(self):
 
         localctx = LuashParser.ElementContext(self, self._ctx, self.state)
-        self.enterRule(localctx, 8, self.RULE_element)
+        self.enterRule(localctx, 10, self.RULE_element)
         try:
-            self.state = 62
+            self.state = 75
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [18, 19, 20, 21, 22, 23, 24, 25]:
+            if token in [20, 21, 22, 23, 24, 25, 26, 27]:
                 self.enterOuterAlt(localctx, 1)
-                self.state = 60
+                self.state = 73
                 self.word()
                 pass
             elif token in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]:
                 self.enterOuterAlt(localctx, 2)
-                self.state = 61
+                self.state = 74
                 self.redirection()
                 pass
             else:
@@ -624,16 +727,16 @@ class LuashParser ( Parser ):
     def redirection(self):
 
         localctx = LuashParser.RedirectionContext(self, self._ctx, self.state)
-        self.enterRule(localctx, 10, self.RULE_redirection)
+        self.enterRule(localctx, 12, self.RULE_redirection)
         self._la = 0 # Token type
         try:
-            self.state = 70
+            self.state = 83
             self._errHandler.sync(self)
             token = self._input.LA(1)
             if token in [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13]:
                 localctx = LuashParser.TargetRedirectionContext(self, localctx)
                 self.enterOuterAlt(localctx, 1)
-                self.state = 64
+                self.state = 77
                 localctx.op = self._input.LT(1)
                 _la = self._input.LA(1)
                 if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 14846) != 0)):
@@ -641,21 +744,21 @@ class LuashParser ( Parser ):
                 else:
                     self._errHandler.reportMatch(self)
                     self.consume()
-                self.state = 66
+                self.state = 79
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==17:
-                    self.state = 65
+                if _la==19:
+                    self.state = 78
                     self.match(LuashParser.WS)
 
 
-                self.state = 68
+                self.state = 81
                 self.word()
                 pass
             elif token in [9, 10]:
                 localctx = LuashParser.CloseRedirectionContext(self, localctx)
                 self.enterOuterAlt(localctx, 2)
-                self.state = 69
+                self.state = 82
                 localctx.op = self._input.LT(1)
                 _la = self._input.LA(1)
                 if not(_la==9 or _la==10):
@@ -713,20 +816,20 @@ class LuashParser ( Parser ):
     def word(self):
 
         localctx = LuashParser.WordContext(self, self._ctx, self.state)
-        self.enterRule(localctx, 12, self.RULE_word)
+        self.enterRule(localctx, 14, self.RULE_word)
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 73 
+            self.state = 86 
             self._errHandler.sync(self)
             _la = self._input.LA(1)
             while True:
-                self.state = 72
+                self.state = 85
                 self.wordPart()
-                self.state = 75 
+                self.state = 88 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 66846720) != 0)):
+                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 267386880) != 0)):
                     break
 
         except RecognitionException as re:
@@ -907,57 +1010,57 @@ class LuashParser ( Parser ):
     def wordPart(self):
 
         localctx = LuashParser.WordPartContext(self, self._ctx, self.state)
-        self.enterRule(localctx, 14, self.RULE_wordPart)
+        self.enterRule(localctx, 16, self.RULE_wordPart)
         try:
-            self.state = 85
+            self.state = 98
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [25]:
+            if token in [27]:
                 localctx = LuashParser.UnquotedPartContext(self, localctx)
                 self.enterOuterAlt(localctx, 1)
-                self.state = 77
+                self.state = 90
                 self.match(LuashParser.UNQUOTED)
                 pass
-            elif token in [24]:
+            elif token in [26]:
                 localctx = LuashParser.UnquotedPartContext(self, localctx)
                 self.enterOuterAlt(localctx, 2)
-                self.state = 78
+                self.state = 91
                 self.match(LuashParser.AMP)
                 pass
-            elif token in [23]:
+            elif token in [25]:
                 localctx = LuashParser.UnquotedPartContext(self, localctx)
                 self.enterOuterAlt(localctx, 3)
-                self.state = 79
+                self.state = 92
                 self.match(LuashParser.DOLLAR)
                 pass
-            elif token in [18]:
+            elif token in [20]:
                 localctx = LuashParser.EscapePartContext(self, localctx)
                 self.enterOuterAlt(localctx, 4)
-                self.state = 80
+                self.state = 93
                 self.match(LuashParser.ESCAPE)
                 pass
-            elif token in [19]:
+            elif token in [21]:
                 localctx = LuashParser.SingleQuotedPartContext(self, localctx)
                 self.enterOuterAlt(localctx, 5)
-                self.state = 81
+                self.state = 94
                 self.match(LuashParser.SINGLE_QUOTED)
                 pass
-            elif token in [20]:
+            elif token in [22]:
                 localctx = LuashParser.DoubleQuotedPartContext(self, localctx)
                 self.enterOuterAlt(localctx, 6)
-                self.state = 82
+                self.state = 95
                 self.match(LuashParser.DOUBLE_QUOTED)
                 pass
-            elif token in [21]:
+            elif token in [23]:
                 localctx = LuashParser.VariablePartContext(self, localctx)
                 self.enterOuterAlt(localctx, 7)
-                self.state = 83
+                self.state = 96
                 self.match(LuashParser.VARIABLE)
                 pass
-            elif token in [22]:
+            elif token in [24]:
                 localctx = LuashParser.CommandSubPartContext(self, localctx)
                 self.enterOuterAlt(localctx, 8)
-                self.state = 84
+                self.state = 97
                 self.match(LuashParser.COMMAND_SUB)
                 pass
             else:

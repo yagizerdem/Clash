@@ -19,6 +19,11 @@ class LuashVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by LuashParser#commandList.
+    def visitCommandList(self, ctx:LuashParser.CommandListContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by LuashParser#pipeline.
     def visitPipeline(self, ctx:LuashParser.PipelineContext):
         return self.visitChildren(ctx)

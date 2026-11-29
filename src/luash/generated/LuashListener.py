@@ -26,6 +26,15 @@ class LuashListener(ParseTreeListener):
         pass
 
 
+    # Enter a parse tree produced by LuashParser#commandList.
+    def enterCommandList(self, ctx:LuashParser.CommandListContext):
+        pass
+
+    # Exit a parse tree produced by LuashParser#commandList.
+    def exitCommandList(self, ctx:LuashParser.CommandListContext):
+        pass
+
+
     # Enter a parse tree produced by LuashParser#pipeline.
     def enterPipeline(self, ctx:LuashParser.PipelineContext):
         pass
