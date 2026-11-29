@@ -1,6 +1,10 @@
 from luash.compiler import compile_source
-from luash.debug import format_tree
+from luash.executor import execute_command
+from luash.shell_types import Command
 
-nodes = compile_source("echo hit && echo bye")
+nodes = compile_source("echo hit")
 
-print(format_tree(nodes))
+
+for cmd in nodes:
+    if isinstance(cmd, Command):
+        execute_command(cmd)
