@@ -13,7 +13,7 @@ from antlr4.error.ErrorListener import ErrorListener
 
 from luash.generated.LuashLexer import LuashLexer
 from luash.generated.LuashParser import LuashParser
-from luash.types import CommandSeparator, RedirectionType
+from luash.shell_types import LogicalCommandSeparator, RedirectionType
 
 SYNTAX_ERROR_STATUS = 2  # the status bash uses
 
@@ -27,7 +27,7 @@ ERROR_CHAR_MESSAGES = {
     "\r": "stray carriage return",
 }
 
-SEPARATOR_TYPES = {getattr(LuashLexer, s.name) for s in CommandSeparator}
+SEPARATOR_TYPES = {getattr(LuashLexer, s.name) for s in LogicalCommandSeparator}
 REDIRECTION_TYPES = {getattr(LuashLexer, r.name) for r in RedirectionType}
 CLOSE_TYPES = {LuashLexer.CLOSE_INPUT, LuashLexer.CLOSE_OUTPUT}
 LINE_END_TYPES = {Token.EOF, LuashLexer.NEWLINE, LuashLexer.SEMI}
