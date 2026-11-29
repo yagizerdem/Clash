@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "antlr4-python3-runtime>=4.13.2",
     "tree-sitter>=0.27.0",
     "tree-sitter-bash>=0.25.1",
 ]
@@ -18,5 +19,6 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "antlr4-tools>=0.2.2",
     "ruff>=0.17.6",
 ]
