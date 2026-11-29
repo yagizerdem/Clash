@@ -1,0 +1,52 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "luash",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "luash",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "luash: AST visualizer",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "luash.debug",
+      "args": ["${input:script}"],
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "clash",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "clash",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      // Runs the open file as <folder>.<file>, which avoids import name clashes.
+      // Works for files directly in a package such as src/luash.
+      "name": "Current file (as module)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "${relativeFileDirnameBasename}.${fileBasenameNoExtension}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "script",
+      "type": "promptString",
+      "description": "luash script to visualize",
+      "default": "echo hit && echo bye | cat"
+    }
+  ]
+}
